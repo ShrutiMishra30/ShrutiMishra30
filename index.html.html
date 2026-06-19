@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shruti Mishra — AI/ML Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg-base: #0b0f1a;
+    --bg-card: rgba(17,24,39,0.82);
+    --bg-card2: rgba(21,29,46,0.80);
+    --border: rgba(139,120,255,0.18);
+    --border-glow: rgba(139,120,255,0.45);
+    --purple: #8b78ff;
+    --purple-soft: rgba(139,120,255,0.12);
+    --teal: #2dd4a0;
+    --teal-soft: rgba(45,212,160,0.1);
+    --gold: #f5c842;
+    --gold-soft: rgba(245,200,66,0.1);
+    --coral: #ff7a5a;
+    --text-primary: #f0eeff;
+    --text-secondary: #a89ec0;
+    --text-muted: #6b6385;
+    --shine1: rgba(255,255,255,0.06);
+    --shine2: rgba(139,120,255,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-base);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── BG CANVASES ── */
+  #matrix-canvas, #dev-canvas {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  }
+  #matrix-canvas { opacity: 0.55; }
+  #dev-canvas    { opacity: 1; }
+
+  /* ── GLITTER OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 10%, rgba(139,120,255,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 90%, rgba(45,212,160,0.06) 0%, transparent 55%),
+      radial-gradient(ellipse 50% 30% at 50% 50%, rgba(245,200,66,0.04) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  /* ── LAYOUT ── */
+  .page {
+    position: relative; z-index: 1;
+    max-width: 860px; margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    display: flex; align-items: flex-start; gap: 32px;
+    padding: 36px 36px 32px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    margin-bottom: 24px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--purple), var(--teal), var(--gold), transparent);
+    animation: shimmer 3s linear infinite;
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  .hero::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 0% 0%, rgba(139,120,255,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .avatar-wrap { position: relative; flex-shrink: 0; }
+  .avatar {
+    width: 108px; height: 108px; border-radius: 50%;
+    border: 2px solid rgba(139,120,255,0.5);
+    display: block; object-fit: cover;
+  }
+  .avatar-glow {
+    position: absolute; inset: -6px; border-radius: 50%;
+    background: conic-gradient(from 0deg, var(--purple), var(--teal), var(--gold), var(--coral), var(--purple));
+    z-index: -1; animation: spin 6s linear infinite;
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), white calc(100% - 3px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 3px), white calc(100% - 3px));
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .hero-info { flex: 1; min-width: 0; }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px; font-weight: 600;
+    background: linear-gradient(120deg, #f0eeff 0%, var(--purple) 50%, var(--teal) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2; margin-bottom: 4px;
+  }
+  .hero-username {
+    font-size: 14px; color: var(--text-muted);
+    display: flex; align-items: center; gap: 6px;
+    margin-bottom: 12px;
+  }
+  .hero-username i { font-size: 15px; color: var(--purple); }
+
+  .hero-tagline {
+    font-size: 14px; color: var(--text-secondary);
+    line-height: 1.7; max-width: 480px;
+    margin-bottom: 18px;
+  }
+
+  .stats-row { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 20px; }
+  .stat-item {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 13px; color: var(--text-secondary);
+  }
+  .stat-item i { font-size: 15px; color: var(--purple); }
+  .stat-item strong { color: var(--text-primary); font-weight: 500; }
+
+  /* ── SOCIAL LINKS ── */
+  .social-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .social-btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 8px 16px; border-radius: 10px;
+    border: 1px solid var(--border);
+    font-size: 13px; font-family: 'Inter', sans-serif;
+    color: var(--text-primary);
+    background: var(--purple-soft);
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s, transform 0.15s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+  .social-btn:hover {
+    border-color: var(--border-glow);
+    background: rgba(139,120,255,0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(139,120,255,0.2);
+  }
+  .social-btn i { font-size: 17px; }
+  .social-btn.github i { color: #f0eeff; }
+  .social-btn.linkedin i { color: #0ea5e9; }
+  .social-btn.leetcode i { color: var(--gold); }
+  .social-btn.email i { color: var(--coral); }
+
+  /* ── SECTION WRAPPER ── */
+  .section {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    position: relative; overflow: hidden;
+  }
+  .section::before {
+    content: '';
+    position: absolute; top: 0; left: 0; width: 4px; bottom: 0;
+    border-radius: 16px 0 0 16px;
+  }
+  .section.purple::before { background: linear-gradient(180deg, var(--purple), transparent); }
+  .section.teal::before   { background: linear-gradient(180deg, var(--teal), transparent); }
+  .section.gold::before   { background: linear-gradient(180deg, var(--gold), transparent); }
+  .section.coral::before  { background: linear-gradient(180deg, var(--coral), transparent); }
+
+  .section-header {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 18px;
+  }
+  .section-icon {
+    width: 34px; height: 34px; border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px; flex-shrink: 0;
+  }
+  .icon-purple { background: var(--purple-soft); color: var(--purple); }
+  .icon-teal   { background: var(--teal-soft);   color: var(--teal);   }
+  .icon-gold   { background: var(--gold-soft);    color: var(--gold);   }
+  .icon-coral  { background: rgba(255,122,90,0.1);color: var(--coral);  }
+
+  .section-title-text {
+    font-size: 15px; font-weight: 600; color: var(--text-primary);
+  }
+
+  /* ── BIO ── */
+  .bio-text {
+    font-size: 14px; color: var(--text-secondary); line-height: 1.8;
+  }
+  .bio-highlight {
+    color: var(--purple); font-weight: 500;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 13px; border-radius: 20px; font-size: 13px;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    background: var(--bg-card2);
+    transition: border-color 0.18s, color 0.18s, transform 0.15s, box-shadow 0.2s;
+    cursor: default;
+  }
+  .skill-tag:hover {
+    border-color: var(--purple);
+    color: var(--text-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 3px 12px rgba(139,120,255,0.2);
+  }
+  .skill-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+  /* ── REPOS ── */
+  .repos-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;
+  }
+  .repo-card {
+    background: var(--bg-card2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+    transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .repo-card::after {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    border-radius: 14px 14px 0 0;
+  }
+  .repo-card.c-purple::after { background: linear-gradient(90deg, var(--purple), var(--teal)); }
+  .repo-card.c-teal::after   { background: linear-gradient(90deg, var(--teal), var(--gold)); }
+  .repo-card.c-coral::after  { background: linear-gradient(90deg, var(--coral), var(--purple)); }
+  .repo-card:hover {
+    border-color: var(--border-glow);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(139,120,255,0.15);
+  }
+  .repo-name {
+    font-size: 14px; font-weight: 600; color: var(--text-primary);
+    display: flex; align-items: center; gap: 7px;
+    margin-bottom: 6px;
+  }
+  .repo-name i { font-size: 16px; }
+  .repo-name.c-purple i { color: var(--purple); }
+  .repo-name.c-teal   i { color: var(--teal);   }
+  .repo-name.c-coral  i { color: var(--coral);  }
+  .repo-badge {
+    display: inline-block; font-size: 10px; padding: 2px 8px;
+    border-radius: 10px; margin-bottom: 8px; font-weight: 500;
+  }
+  .badge-purple { background: var(--purple-soft); color: var(--purple); border: 1px solid rgba(139,120,255,0.2); }
+  .badge-teal   { background: var(--teal-soft);   color: var(--teal);   border: 1px solid rgba(45,212,160,0.2); }
+  .badge-coral  { background: rgba(255,122,90,0.1);color: var(--coral); border: 1px solid rgba(255,122,90,0.2); }
+  .repo-desc {
+    font-size: 12px; color: var(--text-muted); line-height: 1.6;
+    margin-bottom: 12px;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .repo-footer {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; color: var(--text-muted);
+  }
+  .lang-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+  .repo-star { display: flex; align-items: center; gap: 3px; }
+  .repo-star i { font-size: 13px; color: var(--gold); }
+  .fork-tag {
+    font-size: 10px; padding: 2px 7px; border-radius: 8px;
+    background: rgba(255,255,255,0.05); color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+
+  /* ── EXPERIENCE & PROJECTS ── */
+  .timeline { display: flex; flex-direction: column; gap: 16px; }
+  .timeline-item {
+    display: flex; gap: 14px;
+  }
+  .timeline-dot-col { display: flex; flex-direction: column; align-items: center; padding-top: 4px; }
+  .timeline-dot {
+    width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+  }
+  .d-purple { background: var(--purple); box-shadow: 0 0 8px var(--purple); }
+  .d-teal   { background: var(--teal);   box-shadow: 0 0 8px var(--teal); }
+  .d-gold   { background: var(--gold);   box-shadow: 0 0 8px var(--gold); }
+  .d-coral  { background: var(--coral);  box-shadow: 0 0 8px var(--coral); }
+  .timeline-line {
+    width: 1px; flex: 1; background: var(--border); margin-top: 6px;
+  }
+  .timeline-body { flex: 1; padding-bottom: 4px; }
+  .tl-title { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+  .tl-sub   { font-size: 12px; color: var(--text-muted); margin: 2px 0 6px; }
+  .tl-desc  { font-size: 13px; color: var(--text-secondary); line-height: 1.65; }
+  .tl-desc li { margin-left: 14px; margin-bottom: 3px; }
+
+  /* ── CERTIFICATIONS ── */
+  .certs-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;
+  }
+  .cert-card {
+    background: var(--bg-card2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 16px;
+    display: flex; align-items: flex-start; gap: 10px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .cert-card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 4px 16px rgba(245,200,66,0.1);
+  }
+  .cert-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: var(--gold-soft); color: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .cert-name { font-size: 13px; font-weight: 500; color: var(--text-primary); margin-bottom: 2px; }
+  .cert-org  { font-size: 11px; color: var(--text-muted); }
+  .cert-badge {
+    display: inline-block; margin-top: 4px;
+    font-size: 10px; padding: 1px 7px; border-radius: 8px;
+    background: rgba(245,200,66,0.1); color: var(--gold);
+    border: 1px solid rgba(245,200,66,0.2);
+  }
+
+  /* ── CONTRIBUTION HEATMAP ── */
+  .contrib-wrap { display: flex; gap: 4px; flex-wrap: wrap; }
+  .contrib-week { display: flex; flex-direction: column; gap: 3px; }
+  .contrib-day {
+    width: 13px; height: 13px; border-radius: 2px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.04);
+    transition: transform 0.1s;
+    cursor: default;
+  }
+  .contrib-day:hover { transform: scale(1.4); }
+  .contrib-day.l1 { background: rgba(139,120,255,0.25); border-color: rgba(139,120,255,0.3); }
+  .contrib-day.l2 { background: rgba(139,120,255,0.5);  border-color: rgba(139,120,255,0.5); }
+  .contrib-day.l3 { background: rgba(139,120,255,0.75); border-color: rgba(139,120,255,0.7); }
+  .contrib-day.l4 { background: var(--purple);           border-color: var(--purple); box-shadow: 0 0 6px rgba(139,120,255,0.5); }
+  .contrib-legend {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 11px; color: var(--text-muted); margin-top: 8px;
+  }
+  .legend-swatch {
+    width: 11px; height: 11px; border-radius: 2px; display: inline-block;
+  }
+
+  /* ── EDUCATION ── */
+  .edu-grid { display: flex; flex-direction: column; gap: 12px; }
+  .edu-item {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    background: var(--bg-card2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 16px;
+    transition: border-color 0.2s;
+  }
+  .edu-item:hover { border-color: var(--teal); }
+  .edu-degree { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+  .edu-school { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+  .edu-date   { font-size: 11px; color: var(--text-muted); white-space: nowrap; margin-left: 12px; }
+  .edu-grade  {
+    display: inline-block; margin-top: 5px;
+    font-size: 11px; padding: 2px 8px; border-radius: 8px;
+    background: var(--teal-soft); color: var(--teal);
+    border: 1px solid rgba(45,212,160,0.2); font-weight: 500;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center; font-size: 12px; color: var(--text-muted);
+    margin-top: 48px; padding-bottom: 20px;
+  }
+  footer a { color: var(--purple); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .hero { flex-direction: column; align-items: center; text-align: center; padding: 24px; }
+    .stats-row { justify-content: center; }
+    .social-row { justify-content: center; }
+    .hero-tagline { text-align: left; }
+    .hero-name { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="matrix-canvas"></canvas>
+<canvas id="dev-canvas"></canvas>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero fade-up">
+    <div class="avatar-wrap">
+      <div class="avatar-glow"></div>
+      <img class="avatar" src="https://avatars.githubusercontent.com/u/180191032?v=4" alt="Shruti Mishra" />
+    </div>
+    <div class="hero-info">
+      <div class="hero-name">Shruti Mishra</div>
+      <div class="hero-username">
+        <i class="ti ti-brand-github"></i> @ShrutiMishra30 &nbsp;·&nbsp;
+        <i class="ti ti-map-pin" style="color:var(--teal);font-size:14px"></i>
+        <span style="font-size:13px;">Prayagraj, India</span>
+      </div>
+      <p class="hero-tagline">
+        <span class="bio-highlight">AI &amp; ML Engineer</span> with a passion for building intelligent systems.
+        Currently pursuing B.Tech in AI &amp; ML — ranked <span class="bio-highlight">1st in 2nd Year</span> exams.
+        I work at the intersection of <span class="bio-highlight">machine learning, NLP, and data science</span>,
+        crafting solutions that range from LLM pipelines to multilingual translators and procrastination-detection analytics.
+      </p>
+      <div class="stats-row">
+        <div class="stat-item"><i class="ti ti-git-branch"></i><strong>3</strong>&nbsp;repos</div>
+        <div class="stat-item"><i class="ti ti-users"></i><strong>3</strong>&nbsp;followers</div>
+        <div class="stat-item"><i class="ti ti-user-plus"></i><strong>3</strong>&nbsp;following</div>
+        <div class="stat-item"><i class="ti ti-star"></i><strong>1</strong>&nbsp;star earned</div>
+        <div class="stat-item"><i class="ti ti-code" style="color:var(--teal)"></i><strong>100+</strong>&nbsp;DSA problems solved</div>
+      </div>
+      <div class="social-row">
+        <a class="social-btn github" href="https://github.com/ShrutiMishra30" target="_blank">
+          <i class="ti ti-brand-github"></i> GitHub
+        </a>
+        <a class="social-btn linkedin" href="https://www.linkedin.com/in/shruti-mishra-42111a311" target="_blank">
+          <i class="ti ti-brand-linkedin"></i> LinkedIn
+        </a>
+        <a class="social-btn leetcode" href="https://leetcode.com" target="_blank">
+          <i class="ti ti-tournament"></i> LeetCode
+        </a>
+        <a class="social-btn email" href="mailto:shrutimishra3729@gmail.com">
+          <i class="ti ti-mail"></i> Email
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- BIO / ABOUT -->
+  <div class="section purple fade-up">
+    <div class="section-header">
+      <div class="section-icon icon-purple"><i class="ti ti-user"></i></div>
+      <div class="section-title-text">About me</div>
+    </div>
+    <p class="bio-text">
+      I'm an <span class="bio-highlight">AI/ML undergraduate</span> at United Institute of Technology, Prayagraj, 
+      maintaining a CGPA of <span class="bio-highlight">8.5</span> and holding the 1st position in my batch. 
+      My work spans the full arc from raw data to deployed models — I'm experienced in 
+      <span class="bio-highlight">Python, TensorFlow, Scikit-learn, Pandas</span>, and transformer-based NLP. 
+      I've completed trainings with <span class="bio-highlight">IBM</span> (Generative AI), <span class="bio-highlight">IIT Madras via NPTEL</span> (Machine Learning), 
+      and <span class="bio-highlight">Infosys Springboard</span> (Artificial Intelligence). Beyond academics, 
+      I contribute to the <span class="bio-highlight">House of Orators Club</span> and solve competitive programming problems 
+      on LeetCode and GeeksforGeeks. I'm a quick learner looking to channel my skills into a 
+      meaningful <span class="bio-highlight">software engineering or AI/ML role</span>.
+    </p>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="section teal fade-up">
+    <div class="section-header">
+      <div class="section-icon icon-teal"><i class="ti ti-stack-2"></i></div>
+      <div class="section-title-text">Skills &amp; technologies</div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-tag"><div class="skill-dot" style="background:#3776AB"></div>Python</div>
+      <div class="skill-tag"><div class="skill-dot" style="background:#f34b7d"></div>C / C++</div>
+      <div class="skill-tag"><div class="skill-dot" style="background:#e34c26"></div>HTML / CSS</div>
+      <div class="skill-tag"><div class="skill-dot" style="background:var(--teal)"></div>Machine Learning</div>
+      <div class="skill-tag"><div class="skill-dot" style="background:var(--purple)"></div>Deep Learning</div>
+      <div class="skill-tag"><div class="skill-dot" style="background:var(--coral)"></div>NLP &amp; Transformers</div>
+      <div class="skill-tag"><div class="skill-dot" style="background:var(--gold)"></div>Generative AI / LLMs</div>
+      <div class="skill-tag"><div class="skill-dot" style="background:#0ea5e9"></div>Scikit-learn</div>
+      <div class="skill-tag"><div class="skill-dot" style="background:#ff6f00"></div>TensorFlow</div>
+      <div class="skill-tag"><div class="skill-dot" style="background:#150458"></div>Pandas / NumPy</div>
+      <div class="skill-tag"><div class="skill-dot" style="background:#ff4b4b"></div>Streamlit</div>
+      <div class="skill-tag"><div class="skill-dot" style="background:#336791"></div>MySQL</div>
+      <div class="skill-tag"><div class="skill-dot" style="background:#f05032"></div>Git &amp; GitHub</div>
+      <div class="skill-tag"><div class="skill-dot" style="background:#888"></div>Data Structures &amp; Algorithms</div>
+      <div class="skill-tag"><div class="skill-dot" style="background:var(--teal)"></div>OOP &amp; DBMS</div>
+      <div class="skill-tag"><div class="skill-dot" style="background:#5c4df0"></div>Jupyter Notebook</div>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="section purple fade-up">
+    <div class="section-header">
+      <div class="section-icon icon-purple"><i class="ti ti-device-laptop"></i></div>
+      <div class="section-title-text">Projects</div>
+    </div>
+    <div class="repos-grid">
+
+      <a class="repo-card c-purple" href="https://github.com/ShrutiMishra30" target="_blank">
+        <div class="repo-name c-purple"><i class="ti ti-brain"></i>AI Procrastination Detector</div>
+        <div><span class="repo-badge badge-purple">Active</span></div>
+        <div class="repo-desc">ML-powered educational analytics system using Scikit-learn, Pandas &amp; Streamlit to detect procrastination, forecast academic performance, and deliver personalized dashboards.</div>
+        <div class="repo-footer">
+          <div class="lang-dot" style="background:#3776AB"></div> Python &nbsp;·&nbsp; Scikit-learn &nbsp;·&nbsp; Streamlit
+        </div>
+      </a>
+
+      <a class="repo-card c-teal" href="https://github.com/ShrutiMishra30/Multi_Lingual-Translator" target="_blank">
+        <div class="repo-name c-teal"><i class="ti ti-language"></i>Multilingual Translator</div>
+        <div><span class="repo-badge badge-teal">NLP</span></div>
+        <div class="repo-desc">AI-powered multilingual translator using Hugging Face Transformer models for context-aware, efficient language processing across multiple languages.</div>
+        <div class="repo-footer">
+          <div class="lang-dot" style="background:#3776AB"></div> Python &nbsp;·&nbsp; Hugging Face
+        </div>
+      </a>
+
+      <a class="repo-card c-coral" href="https://github.com/ShrutiMishra30" target="_blank">
+        <div class="repo-name c-coral"><i class="ti ti-news"></i>Fake News Detector</div>
+        <div><span class="repo-badge badge-coral">NLP / LSTM</span></div>
+        <div class="repo-desc">NLP-based fake news generation and detection using LSTM models with advanced text preprocessing and feature extraction for improved classification accuracy.</div>
+        <div class="repo-footer">
+          <div class="lang-dot" style="background:#ff6f00"></div> TensorFlow &nbsp;·&nbsp; LSTM
+        </div>
+      </a>
+
+      <a class="repo-card c-purple" href="https://github.com/ShrutiMishra30/rocketride-server" target="_blank">
+        <div class="repo-name c-purple"><i class="ti ti-rocket"></i>RocketRide Server</div>
+        <div><span class="repo-badge badge-purple">Forked · AI Pipeline</span></div>
+        <div class="repo-desc">High-performance AI pipeline engine — C++ core with 50+ Python-extensible nodes. Supports 13+ model providers, 8+ vector databases, and full agent orchestration.</div>
+        <div class="repo-footer">
+          <div class="lang-dot" style="background:#f34b7d"></div> C++
+          <span class="repo-star"><i class="ti ti-star"></i> 1</span>
+          <span class="fork-tag">Forked</span>
+        </div>
+      </a>
+
+      <a class="repo-card c-teal" href="https://github.com/ShrutiMishra30" target="_blank">
+        <div class="repo-name c-teal"><i class="ti ti-lock"></i>Password Generator</div>
+        <div><span class="repo-badge badge-teal">GUI App</span></div>
+        <div class="repo-desc">GUI-based secure password generator built with Tkinter. Features customizable length and character selection for generating strong, random passwords.</div>
+        <div class="repo-footer">
+          <div class="lang-dot" style="background:#3776AB"></div> Python &nbsp;·&nbsp; Tkinter
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <div class="section coral fade-up">
+    <div class="section-header">
+      <div class="section-icon icon-coral"><i class="ti ti-briefcase"></i></div>
+      <div class="section-title-text">Experience &amp; training</div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot-col">
+          <div class="timeline-dot d-coral"></div>
+          <div class="timeline-line"></div>
+        </div>
+        <div class="timeline-body">
+          <div class="tl-title">Generative AI Training</div>
+          <div class="tl-sub">IBM &nbsp;·&nbsp; Oct 2025 – Nov 2025</div>
+          <div class="tl-desc">Built projects demonstrating Chatbots and leveraged Transformer applications including prompt engineering and foundation models.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot-col">
+          <div class="timeline-dot d-purple"></div>
+          <div class="timeline-line"></div>
+        </div>
+        <div class="timeline-body">
+          <div class="tl-title">Machine Learning Course</div>
+          <div class="tl-sub">NPTEL, IIT Madras &nbsp;·&nbsp; Aug 2025 – Sep 2025</div>
+          <div class="tl-desc">Gained practical knowledge of core ML algorithms — strengthened problem-solving in supervised, unsupervised, and ensemble methods.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot-col">
+          <div class="timeline-dot d-teal"></div>
+        </div>
+        <div class="timeline-body">
+          <div class="tl-title">Python with Data Science Training</div>
+          <div class="tl-sub">United Institute of Technology, Prayagraj &nbsp;·&nbsp; Jul 2024 – Aug 2024</div>
+          <div class="tl-desc">Hands-on training covering Python development, data wrangling, and end-to-end data science application workflows.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDUCATION -->
+  <div class="section teal fade-up">
+    <div class="section-header">
+      <div class="section-icon icon-teal"><i class="ti ti-school"></i></div>
+      <div class="section-title-text">Education</div>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-item">
+        <div>
+          <div class="edu-degree">B.Tech — Artificial Intelligence &amp; Machine Learning</div>
+          <div class="edu-school">United Institute of Technology, Prayagraj</div>
+          <span class="edu-grade">CGPA: 8.5 &nbsp;·&nbsp; Rank 1, 2nd Year</span>
+        </div>
+        <div class="edu-date">Jun 2025 – Present</div>
+      </div>
+      <div class="edu-item">
+        <div>
+          <div class="edu-degree">Intermediate (XII) — 86.4%</div>
+          <div class="edu-school">Tagore Public School, Prayagraj</div>
+        </div>
+        <div class="edu-date">Apr 2022 – Apr 2023</div>
+      </div>
+      <div class="edu-item">
+        <div>
+          <div class="edu-degree">High School (X) — 94%</div>
+          <div class="edu-school">Tagore Public School, Prayagraj</div>
+        </div>
+        <div class="edu-date">Apr 2020 – Apr 2021</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CERTIFICATIONS -->
+  <div class="section gold fade-up">
+    <div class="section-header">
+      <div class="section-icon icon-gold"><i class="ti ti-award"></i></div>
+      <div class="section-title-text">Certifications &amp; achievements</div>
+    </div>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="cert-icon"><i class="ti ti-cpu"></i></div>
+        <div>
+          <div class="cert-name">IoT Certification</div>
+          <div class="cert-org">NPTEL — IIT Kharagpur</div>
+          <span class="cert-badge">Top 5% · Apr 2026</span>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon"><i class="ti ti-link"></i></div>
+        <div>
+          <div class="cert-name">Blockchain Certification</div>
+          <div class="cert-org">NPTEL</div>
+          <span class="cert-badge">Apr 2026</span>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon"><i class="ti ti-trophy"></i></div>
+        <div>
+          <div class="cert-name">Top Performer — AI &amp; ML Batch</div>
+          <div class="cert-org">United Institute of Technology</div>
+          <span class="cert-badge">1st Position · Dec 2025</span>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon"><i class="ti ti-sparkles"></i></div>
+        <div>
+          <div class="cert-name">Generative AI Certification</div>
+          <div class="cert-org">IBM</div>
+          <span class="cert-badge">Oct 2025</span>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon"><i class="ti ti-chart-line"></i></div>
+        <div>
+          <div class="cert-name">Machine Learning Certification</div>
+          <div class="cert-org">NPTEL — IIT Madras</div>
+          <span class="cert-badge">Sept 2025</span>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon"><i class="ti ti-robot"></i></div>
+        <div>
+          <div class="cert-name">Artificial Intelligence Certification</div>
+          <div class="cert-org">Infosys Springboard</div>
+          <span class="cert-badge">Nov 2025</span>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon"><i class="ti ti-tournament"></i></div>
+        <div>
+          <div class="cert-name">Competitive Programming</div>
+          <div class="cert-org">LeetCode &amp; GeeksforGeeks</div>
+          <span class="cert-badge">100+ DSA problems</span>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon"><i class="ti ti-microphone"></i></div>
+        <div>
+          <div class="cert-name">Core Member — House of Orators</div>
+          <div class="cert-org">Communication &amp; Leadership</div>
+          <span class="cert-badge">Jun 2024</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTRIBUTION HEATMAP -->
+  <div class="section purple fade-up">
+    <div class="section-header">
+      <div class="section-icon icon-purple"><i class="ti ti-activity"></i></div>
+      <div class="section-title-text">Contribution activity</div>
+    </div>
+    <div class="contrib-wrap" id="contribs"></div>
+    <div class="contrib-legend">
+      Less
+      <span class="legend-swatch" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.06)"></span>
+      <span class="legend-swatch" style="background:rgba(139,120,255,0.25)"></span>
+      <span class="legend-swatch" style="background:rgba(139,120,255,0.5)"></span>
+      <span class="legend-swatch" style="background:rgba(139,120,255,0.75)"></span>
+      <span class="legend-swatch" style="background:var(--purple)"></span>
+      More
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Built with ♥ &nbsp;·&nbsp;
+  <a href="https://github.com/ShrutiMishra30" target="_blank">@ShrutiMishra30</a>
+  &nbsp;·&nbsp; shrutimishra3729@gmail.com
+</footer>
+
+<script>
+/* ── MATRIX / CODE RAIN ── */
+(function() {
+  const canvas = document.getElementById('matrix-canvas');
+  const ctx = canvas.getContext('2d');
+  const FONT = 15;
+  const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノ{}[]<>()=>function const let var return import export class async await if else for while true false null undefined print def'.split('');
+  let cols, drops;
+  const colors = ['#8b78ff','#2dd4a0','#f5c842','#ff7a5a','#ffffff'];
+  function resize() {
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+    cols  = Math.floor(canvas.width / FONT);
+    drops = Array.from({length: cols}, () => Math.random() * -80);
+  }
+  function draw() {
+    ctx.fillStyle = 'rgba(11,15,26,0.12)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.font = 'bold ' + FONT + 'px monospace';
+    for (let i = 0; i < cols; i++) {
+      const ch = chars[Math.floor(Math.random() * chars.length)];
+      const col = colors[i % colors.length];
+      ctx.fillStyle = col;
+      ctx.globalAlpha = 0.85 + Math.random() * 0.15;
+      ctx.fillText(ch, i * FONT, drops[i] * FONT);
+      /* bright head */
+      if (Math.random() > 0.8) {
+        ctx.fillStyle = '#ffffff';
+        ctx.globalAlpha = 1;
+        ctx.fillText(ch, i * FONT, drops[i] * FONT);
+      }
+      ctx.globalAlpha = 1;
+      if (drops[i] * FONT > canvas.height && Math.random() > 0.965) drops[i] = 0;
+      drops[i] += 0.7;
+    }
+  }
+  resize();
+  setInterval(draw, 40);
+  window.addEventListener('resize', resize);
+})();
+
+/* ── DEV PARTICLES: floating keywords, circuit nodes, binary bits, glitter stars ── */
+(function() {
+  const canvas = document.getElementById('dev-canvas');
+  const ctx = canvas.getContext('2d');
+
+  const KEYWORDS = [
+    'Python','ML','AI','NLP','LSTM','Pandas','NumPy','TensorFlow','Scikit-learn',
+    'Streamlit','C++','SQL','Git','API','JSON','Neural Net','LLM','RAG',
+    'Transformer','Vector DB','DSA','OOP','function()','import','class',
+    '__init__','async/await','const','return','<div>','</div>','#!bin/py',
+    '{ }','[ ]','=> {}','for i in','while True','if __main__','git commit',
+    'pip install','model.fit()','predict()','accuracy','epoch','batch','loss',
+    '0xDEAD','0xFF','1024','3.14','null','true','false','NaN','undefined',
+  ];
+
+  let W, H, particles, circuitNodes;
+
+  /* ── KEYWORD PARTICLES ── */
+  function mkKeyword() {
+    return {
+      type: 'keyword',
+      text: KEYWORDS[Math.floor(Math.random() * KEYWORDS.length)],
+      x: Math.random() * W,
+      y: H + 20,
+      vx: (Math.random() - 0.5) * 0.6,
+      vy: -(Math.random() * 0.8 + 0.3),
+      alpha: 0,
+      maxAlpha: Math.random() * 0.35 + 0.45,
+      size: Math.floor(Math.random() * 5) + 13,
+      color: ['#8b78ff','#2dd4a0','#f5c842','#ff7a5a','#ffffff'][Math.floor(Math.random()*5)],
+      life: 0,
+      maxLife: Math.random() * 260 + 160,
+    };
+  }
+
+  /* ── GLITTER STARS ── */
+  function mkStar() {
+    return {
+      type: 'star',
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * 2.5 + 0.8,
+      alpha: Math.random() * 0.5 + 0.3,
+      da: (Math.random() - 0.5) * 0.02,
+      color: ['rgba(255,255,255,','rgba(139,120,255,','rgba(45,212,160,','rgba(245,200,66,'][Math.floor(Math.random()*4)],
+      vx: (Math.random() - 0.5) * 0.12,
+      vy: (Math.random() - 0.5) * 0.12,
+    };
+  }
+
+  /* ── CIRCUIT NODES ── */
+  function mkCircuit() {
+    const startX = Math.random() * W;
+    const startY = Math.random() * H;
+    const segs = [];
+    let cx = startX, cy = startY;
+    const numSegs = Math.floor(Math.random() * 5) + 3;
+    for (let i = 0; i < numSegs; i++) {
+      const dir = Math.floor(Math.random() * 4);
+      const len = Math.random() * 120 + 50;
+      let nx = cx, ny = cy;
+      if (dir === 0) nx += len;
+      else if (dir === 1) nx -= len;
+      else if (dir === 2) ny += len;
+      else ny -= len;
+      segs.push({x1: cx, y1: cy, x2: nx, y2: ny});
+      cx = nx; cy = ny;
+    }
+    const color = ['#8b78ff','#2dd4a0','#f5c842','#ff7a5a'][Math.floor(Math.random()*4)];
+    return {
+      type: 'circuit', segs,
+      progress: 0,
+      speed: Math.random() * 0.006 + 0.003,
+      alpha: Math.random() * 0.35 + 0.45,
+      color,
+      pulse: 0,
+    };
+  }
+
+  /* ── BINARY FLOATERS ── */
+  function mkBinary() {
+    const bits = Array.from({length: Math.floor(Math.random()*8)+5}, () => Math.round(Math.random())).join('');
+    return {
+      type: 'binary',
+      text: bits,
+      x: Math.random() * W,
+      y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.5,
+      vy: (Math.random() - 0.5) * 0.4,
+      alpha: Math.random() * 0.4 + 0.3,
+      size: 13,
+      color: ['#2dd4a0','#8b78ff','#f5c842'][Math.floor(Math.random()*3)],
+    };
+  }
+
+  function resize() {
+    canvas.width  = W = window.innerWidth;
+    canvas.height = H = window.innerHeight;
+    init();
+  }
+
+  function init() {
+    particles = [];
+    circuitNodes = [];
+    for (let i = 0; i < 80; i++) particles.push(mkStar());
+    for (let i = 0; i < 40; i++) particles.push(mkKeyword());
+    for (let i = 0; i < 35; i++) particles.push(mkBinary());
+    for (let i = 0; i < 18; i++) circuitNodes.push(mkCircuit());
+  }
+
+  function drawCircuits() {
+    circuitNodes.forEach((c, idx) => {
+      c.progress = Math.min(1, c.progress + c.speed);
+      c.pulse += 0.05;
+      const totalLen = c.segs.reduce((acc, s) => {
+        return acc + Math.hypot(s.x2 - s.x1, s.y2 - s.y1);
+      }, 0);
+      let drawn = c.progress * totalLen;
+      ctx.strokeStyle = c.color;
+      ctx.lineWidth = 1.5;
+      ctx.shadowColor = c.color;
+      ctx.shadowBlur = 6;
+      ctx.globalAlpha = c.alpha * (0.75 + 0.25 * Math.sin(c.pulse));
+      ctx.beginPath();
+      let started = false;
+      for (const seg of c.segs) {
+        const segLen = Math.hypot(seg.x2 - seg.x1, seg.y2 - seg.y1);
+        if (drawn <= 0) break;
+        const t = Math.min(1, drawn / segLen);
+        const ex = seg.x1 + (seg.x2 - seg.x1) * t;
+        const ey = seg.y1 + (seg.y2 - seg.y1) * t;
+        if (!started) { ctx.moveTo(seg.x1, seg.y1); started = true; }
+        ctx.lineTo(ex, ey);
+        if (t >= 1) {
+          ctx.globalAlpha = Math.min(1, c.alpha * 2);
+          ctx.fillStyle = c.color;
+          ctx.beginPath(); ctx.arc(seg.x2, seg.y2, 4, 0, Math.PI*2); ctx.fill();
+          ctx.globalAlpha = c.alpha * (0.75 + 0.25 * Math.sin(c.pulse));
+          ctx.beginPath(); ctx.moveTo(ex, ey);
+        }
+        drawn -= segLen;
+      }
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+      ctx.globalAlpha = 1;
+      if (c.progress >= 1) circuitNodes[idx] = mkCircuit();
+    });
+  }
+
+  function step() {
+    ctx.clearRect(0, 0, W, H);
+    drawCircuits();
+
+    particles.forEach((p, i) => {
+      if (p.type === 'star') {
+        p.alpha += p.da;
+        if (p.alpha <= 0.1 || p.alpha >= 1) p.da = -p.da;
+        p.alpha = Math.max(0.1, Math.min(1, p.alpha));
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+        if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+        ctx.globalAlpha = p.alpha;
+        ctx.shadowColor = p.color + '1)';
+        ctx.shadowBlur = 6;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+        ctx.fillStyle = p.color + p.alpha + ')';
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.globalAlpha = 1;
+      } else if (p.type === 'keyword') {
+        p.life++;
+        const fade = p.life < 40 ? p.life/40 : p.life > p.maxLife - 40 ? (p.maxLife - p.life)/40 : 1;
+        p.alpha = p.maxAlpha * fade;
+        p.x += p.vx; p.y += p.vy;
+        ctx.globalAlpha = p.alpha;
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = 8;
+        ctx.font = `bold ${p.size}px 'Courier New', monospace`;
+        ctx.fillStyle = p.color;
+        ctx.fillText(p.text, p.x, p.y);
+        ctx.shadowBlur = 0;
+        ctx.globalAlpha = 1;
+        if (p.life >= p.maxLife) particles[i] = mkKeyword();
+      } else if (p.type === 'binary') {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+        if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+        ctx.globalAlpha = p.alpha;
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = 5;
+        ctx.font = `bold ${p.size}px 'Courier New', monospace`;
+        ctx.fillStyle = p.color;
+        ctx.fillText(p.text, p.x, p.y);
+        ctx.shadowBlur = 0;
+        ctx.globalAlpha = 1;
+      }
+    });
+
+    requestAnimationFrame(step);
+  }
+
+  resize();
+  step();
+  window.addEventListener('resize', resize);
+})();
+
+/* ── CONTRIBUTION HEATMAP ── */
+(function() {
+  const levels = [0,0,0,1,0,0,0, 0,0,1,0,2,0,0, 0,1,0,0,0,1,0, 0,0,0,2,0,0,1,
+                  0,2,0,0,1,0,0, 0,0,1,0,0,2,0, 1,0,0,0,2,0,3, 0,1,0,2,0,0,0,
+                  0,0,3,0,1,0,0, 2,0,0,1,0,3,0, 0,2,1,0,0,1,2, 1,0,2,0,3,0,1,
+                  0,3,0,1,0,2,1, 2,1,0,3,1,0,2, 0,1,2,0,1,0,3, 1,0,0,2,0,1,0];
+  const wrap = document.getElementById('contribs');
+  for (let w = 0; w < 16; w++) {
+    const col = document.createElement('div');
+    col.className = 'contrib-week';
+    for (let d = 0; d < 7; d++) {
+      const day = document.createElement('div');
+      const lvl = levels[w * 7 + d] || 0;
+      day.className = 'contrib-day' + (lvl > 0 ? ' l' + lvl : '');
+      col.appendChild(day);
+    }
+    wrap.appendChild(col);
+  }
+})();
+
+/* ── SCROLL FADE-IN ── */
+(function() {
+  const els = document.querySelectorAll('.fade-up');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.08 });
+  els.forEach(el => obs.observe(el));
+})();
+</script>
+</body>
+</html>
